@@ -1,0 +1,146 @@
+[
+  {
+    "src": "assets/gallery/01-gato-frez.webp",
+    "category": "gato",
+    "alt": "Gato woz ak frèz sou yon plato",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/02-gato-vaniy-dore.webp",
+    "category": "gato",
+    "alt": "Gato vaniy ak ti dekorasyon dore",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/03-gato-chokola.webp",
+    "category": "gato",
+    "alt": "Gato chokola ak ganach",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/04-gato-wouj.webp",
+    "category": "gato",
+    "alt": "Yon tranch gato wouj ak krèm",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/05-gato-sitwon.webp",
+    "category": "gato",
+    "alt": "Tranch gato sitwon sou yon asyèt",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/06-tat-mango-zanana.webp",
+    "category": "patisri",
+    "alt": "Tat ak mango ak zanana",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/07-ti-gato-franbwaz.webp",
+    "category": "patisri",
+    "alt": "Ti gato ak franbwaz",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/08-kwasan-be.webp",
+    "category": "pen",
+    "alt": "Kwasan bè sou yon asyèt",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/09-baget.webp",
+    "category": "pen",
+    "alt": "Pen bagèt sou yon planch an bwa",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/10-gato-kokoye.webp",
+    "category": "gato",
+    "alt": "Gato ak moso kokoye griye",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/11-gato-fwi-pasyon.webp",
+    "category": "gato",
+    "alt": "Ti gato fwomaj ak fwi pasyon",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/12-gato-anivese.webp",
+    "category": "gato",
+    "alt": "Tranch gato anivèsè ak bouji",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/13-woulo-kanel.webp",
+    "category": "patisri",
+    "alt": "Woulo kannèl ak glas blan",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/14-pate-zanana.webp",
+    "category": "patisri",
+    "alt": "Paté feyte ak zanana",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/15-biskwit-be.webp",
+    "category": "patisri",
+    "alt": "Plizyè biskwit bè",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/16-ti-pen-ayisyen.webp",
+    "category": "pen",
+    "alt": "Ti pen mou nan yon panye",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/17-chou-ak-krem.webp",
+    "category": "patisri",
+    "alt": "Ti chou patisri plen ak krèm",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  },
+  {
+    "src": "assets/gallery/18-kasav.webp",
+    "category": "pen",
+    "alt": "Plizyè kasav anpile",
+    "width": 410,
+    "height": 410,
+    "illustrative": true
+  }
+]

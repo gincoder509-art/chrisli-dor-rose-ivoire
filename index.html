@@ -1,0 +1,29 @@
+<!doctype html><html lang="ht"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Demonstrasyon katalòg gato ak patisri. Foto ak pri yo se egzanp."><meta name="theme-color" content="#984654"><title>Chrisli d’Or · Rose & Ivoire</title><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body>
+<a class="skip" href="#koleksyon">Ale nan katalòg la</a><div class="frame">
+<div class="edition">04 · Rose &amp; Ivoire</div>
+<header class="masthead"><a class="wordmark" href="./">Chrisli d’Or</a><div class="tools"><span class="demotag">DEMO</span><button id="bag-open" class="bag" type="button" aria-label="Panye a, 0 atik" aria-haspopup="dialog" aria-controls="cart"><svg width="25" height="27" viewBox="0 0 28 30" fill="none" aria-hidden="true"><path d="M6 9h16a2 2 0 0 1 2 2l2 15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2l2-15a2 2 0 0 1 2-2ZM9 10V6a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="badge" hidden>0</span></button></div></header>
+<main><section class="hero" aria-labelledby="hero-heading"><img class="strawberry" src="assets/hero.webp" width="532" height="582" alt="Gato woz ak frèz, foto ilistrasyon" fetchpriority="high"><img class="linen" src="assets/cloth.webp" width="409" height="133" alt=""><div class="hero-copy"><h1 id="hero-heading">Ann fete<br>ansanm</h1><span class="accent"></span><a class="solid hero-link" href="#koleksyon">Gade gato yo</a></div></section>
+<nav class="categories" aria-label="Kategori"><button type="button" data-cat="cakes" aria-pressed="true">Gato</button><button type="button" data-cat="bread" aria-pressed="false">Pen</button><button type="button" data-cat="pastry" aria-pressed="false">Patisri</button></nav>
+<section id="koleksyon" class="collection" aria-labelledby="collection-title" tabindex="-1"><h2 id="collection-title" class="section-title">Gato pou tout okazyon</h2><div id="items" class="grid"></div><noscript><p>Katalòg entèaktif la bezwen JavaScript. Foto ak pri yo se egzanp.</p></noscript></section>
+<section class="more"><div><h2>Plis pase gato</h2><span class="accent"></span><button type="button" class="quiet more-link">Gade patisri yo</button></div></section>
+<section id="galerie" class="gallery" aria-labelledby="gallery-title">
+<div class="gallery-head"><h2 id="gallery-title" class="section-title">Galeri foto</h2><span class="gallery-label">Foto ilistrasyon · Demo</span></div>
+<div class="gallery-filters" role="group" aria-label="Filtè galri a">
+<button class="gallery-filter" type="button" data-gcat="all" aria-pressed="true">Tout</button>
+<button class="gallery-filter" type="button" data-gcat="gato" aria-pressed="false">Gato</button>
+<button class="gallery-filter" type="button" data-gcat="pen" aria-pressed="false">Pen</button>
+<button class="gallery-filter" type="button" data-gcat="patisri" aria-pressed="false">Patisri</button>
+</div>
+<p id="gallery-count" class="gallery-count" role="status" aria-live="polite"></p>
+<div id="gallery-grid" class="gallery-grid"></div>
+<p id="gallery-error" class="note" hidden>Galri a pa disponib pou kounye a.</p>
+<noscript><p>Galri foto a bezwen JavaScript. Foto yo se ilistrasyon pou demo.</p></noscript>
+</section>
+</main>
+<footer>Demo endepandan. Foto, pwodwi ak pri yo se egzanp. Pa gen kòmann reyèl.</footer></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<dialog id="detail" aria-labelledby="product-title"><div class="dialog-head"><span>Gade atik la</span><button type="button" data-close aria-label="Fèmen detay la">Fèmen ×</button></div><div id="product"></div></dialog>
+<dialog id="cart" aria-labelledby="cart-title"><div class="dialog-head"><h2 id="cart-title" tabindex="-1">Panye a</h2><button type="button" data-close aria-label="Fèmen panye a">Fèmen ×</button></div><div id="cart-body"></div></dialog>
+<dialog id="message" aria-labelledby="message-title"><div class="dialog-head"><h2 id="message-title">Apèsi WhatsApp</h2><button type="button" data-close aria-label="Retounen nan panye a">Retounen ×</button></div><p class="note">Sa se yon egzanp. Nou pap voye okenn mesaj.</p><label for="draft">Mesaj ou ka kopye</label><textarea id="draft" readonly rows="9"></textarea><div class="message-actions"><button class="solid" id="copy" type="button">Kopye mesaj la</button><a class="solid" id="whatsapp-open" href="https://wa.me/50937619400" target="_blank" rel="noopener noreferrer">Louvri nan WhatsApp</a></div><p id="copy-info" aria-live="polite"></p></dialog>
+<dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-dialog-title"><div class="dialog-head"><h2 id="gallery-dialog-title">Foto ilistrasyon · Demo</h2><button type="button" id="gallery-close" aria-label="Fèmen foto a">Fèmen ×</button></div><img id="gallery-large" src="" alt="" width="410" height="410"><p id="gallery-caption"></p></dialog>
+</body></html>
