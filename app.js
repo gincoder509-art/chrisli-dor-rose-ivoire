@@ -10,16 +10,35 @@ const key='chrisli-rose-demo-1', max=12, fmt=new Intl.NumberFormat('fr-FR');
 const $=s=>document.querySelector(s);
 const toHTG=n=>fmt.format(n)+' HTG';
 const detail=$('#detail'), cart=$('#cart'), message=$('#message');
+const galleryLabels={gato:'Gato',pen:'Pen',patisri:'Patisri'};
+let galleryItems=[], galleryTrigger=null;
+function galleryOption(id,k){
+ if(typeof id!=='string'||!id.startsWith('gal-')||k!=='u')return null;
+ const idx=Number(id.slice(4)), it=galleryItems[idx];
+ if(!it)return null;
+ return {key:'u',name:'Foto ilistrasyon · Demo',price:null,p:{id,name:it.alt,cat:it.category}};
+}
+function option(id,k){const p=products.find(x=>x.id===id);const o=p?.opts.find(x=>x.key===k);return o?{...o,p}:galleryOption(id,k);}
 let data=restore(), category='cakes', lastProduct=null, messageBack=false, dateValue='', liveTimer;
-function option(id,k){const p=products.find(x=>x.id===id);const o=p?.opts.find(x=>x.key===k);return o?{...o,p}:null;}
 function restore(){
  try{const saved=JSON.parse(localStorage.getItem(key));if(!Array.isArray(saved))return [];
- return saved.filter(i=>i&&option(i.id,i.k)&&Number.isInteger(i.qty)&&i.qty>=1&&i.qty<=max).slice(0,10);
+ return saved.filter(i=>i&&option(i.id,i.k)&&Number.isInteger(i.qty)&&i.qty>=1&&i.qty<=max).slice(0,40);
  }catch{return [];}
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{} badge();}
 function announce(s){clearTimeout(liveTimer);$('#live').textContent=s;liveTimer=setTimeout(()=>$('#live').textContent='',2600);}
 function badge(){const n=data.reduce((a,b)=>a+b.qty,0);$('#badge').hidden=!n;$('#badge').textContent=n;$('#bag-open').setAttribute('aria-label','Panye a, '+n+' atik');}
+function galleryOrderMessage(it){
+ return ['Sa se yon tès ki soti nan yon demo. Pri ak pwodwi yo se egzanp.','','Bonjou, mwen ta renmen komande atik sa a:','• '+it.alt,'Kategori: '+(galleryLabels[it.category]||it.category),'Kantite: 1','Pri a konfime nan boutik la.','(Demo: pa gen kòmann reyèl.)'].join('\n');
+}
+function galleryWaUrl(it){return 'https://wa.me/50937619400?text='+encodeURIComponent(galleryOrderMessage(it));}
+function addGalleryToCart(index){
+ const it=galleryItems[index];if(!it)return;
+ const id='gal-'+index, row=data.find(i=>i.id===id&&i.k==='u');
+ if(row){if(row.qty>=max){announce('Ou ka mete jiska '+max+' pou menm atik la.');return;}row.qty+=1;}
+ else data.push({id,k:'u',qty:1});
+ save();announce(it.alt+' ajoute nan panye a.');
+}
 function photo(p, cls=''){return p.img?'<img class="'+cls+'" src="assets/'+p.img+'.webp" alt="" width="404" height="314">':'<div class="no-photo" aria-hidden="true">Pen</div>';}
 function show(categoryKey,scroll=false){category=categoryKey;$('#collection-title').textContent=categories[categoryKey];
  document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===categoryKey)));
@@ -49,15 +68,16 @@ function openProduct(id,trigger){
 function renderCart(keep=null){
  const dest=$('#cart-body');
  if(!data.length){dest.innerHTML='<p class="note">Panye a vid pou kounye a.</p><button type="button" class="solid full" id="resume">Kontinye gade katalòg la</button>';$('#resume').onclick=()=>{cart.close();$('#koleksyon').focus();};$('#resume').focus();return;}
- let total=0;
- dest.innerHTML='<ul class="cart-list">'+data.map((i,j)=>{const x=option(i.id,i.k);const sub=x.price*i.qty;total+=sub;return '<li class="cart-row" data-row="'+j+'"><div><strong>'+x.p.name+'</strong><small>'+x.name+' · '+toHTG(x.price)+'</small></div><strong>'+toHTG(sub)+'</strong>'+stepHTML(i.qty,'Kantite '+x.p.name)+'<button class="remove" type="button" aria-label="Retire '+x.p.name+'" data-remove>Retire</button></li>';}).join('')+'</ul><p class="cart-total"><span>Total egzanp</span><strong id="total">'+toHTG(total)+'</strong></p><div class="field"><label for="wanted">Dat ou ta renmen an (si w vle)</label><input type="date" id="wanted"></div><p class="note">Boutik la ta bezwen konfime dat la ak pri a.</p><button type="button" class="solid full" id="preview">Prepare mesaj WhatsApp la</button>';
+ let total=0, pending=0;
+ dest.innerHTML='<ul class="cart-list">'+data.map((i,j)=>{const x=option(i.id,i.k);const hasPrice=x.price!=null;const sub=hasPrice?x.price*i.qty:null;if(hasPrice)total+=sub;else pending+=i.qty;return '<li class="cart-row" data-row="'+j+'"><div><strong>'+x.p.name+'</strong><small>'+x.name+' · '+(hasPrice?toHTG(x.price):'Pri a konfime')+'</small></div><strong>'+(hasPrice?toHTG(sub):'Pri a konfime')+'</strong>'+stepHTML(i.qty,'Kantite '+x.p.name)+'<button class="remove" type="button" aria-label="Retire '+x.p.name+'" data-remove>Retire</button></li>';}).join('')+'</ul><p class="cart-total"><span>Total egzanp</span><strong id="total">'+toHTG(total)+'</strong></p>'+(pending?'<p class="note">Atik galri yo : pri a konfime (pa gen pri nan demo a).</p>':'')+'<div class="field"><label for="wanted">Dat ou ta renmen an (si w vle)</label><input type="date" id="wanted"></div><p class="note">Boutik la ta bezwen konfime dat la ak pri a.</p><button type="button" class="solid full" id="preview">Prepare mesaj WhatsApp la</button>';
  $('#wanted').value=dateValue;$('#wanted').oninput=e=>dateValue=e.target.value;
  $('#preview').onclick=()=>openPreview(total);
  if(keep){const row=dest.querySelector('[data-row="'+keep.row+'"]');const b=row?.querySelector(keep.selector);(b&&!b.disabled?b:row?.querySelector('button:not(:disabled)')??$('#preview'))?.focus();}
 }
 function openPreview(total){
- const lines=data.map(i=>{const x=option(i.id,i.k);return '• '+i.qty+' × '+x.p.name+' ('+x.name+') · '+toHTG(i.qty*x.price);});
- $('#draft').value=['Sa se yon tès ki soti nan yon demo. Pri ak pwodwi yo se egzanp.','','Bonjou, mwen ta renmen mande sou pwodwi sa yo:',...lines,'Total egzanp: '+toHTG(total),...(dateValue?['Dat mwen ta renmen an: '+dateValue]:[]),'Èske nou ka konfime disponiblite ak pri a?','(Demo: pa gen kòmann reyèl.)'].join('\n');
+ const lines=data.map(i=>{const x=option(i.id,i.k);const amount=x.price==null?'Pri a konfime':toHTG(i.qty*x.price);return '• '+i.qty+' × '+x.p.name+' ('+x.name+') · '+amount;});
+ const pending=data.some(i=>option(i.id,i.k).price==null);
+ $('#draft').value=['Sa se yon tès ki soti nan yon demo. Pri ak pwodwi yo se egzanp.','','Bonjou, mwen ta renmen mande sou pwodwi sa yo:',...lines,'Total egzanp: '+toHTG(total),...(pending?['Atik galri yo: pri a konfime.']:[]),...(dateValue?['Dat mwen ta renmen an: '+dateValue]:[]),'Èske nou ka konfime disponiblite ak pri a?','(Demo: pa gen kòmann reyèl.)'].join('\n');
  $('#whatsapp-open').href='https://wa.me/50937619400?text='+encodeURIComponent($('#draft').value);
  $('#copy-info').textContent='';messageBack=true;cart.close();message.showModal();message.querySelector('[data-close]').focus();
 }
@@ -86,7 +106,6 @@ $('#copy').onclick=copy;
 show('cakes');badge();
 
 /* Galerie filtrable 18 photos illustratives (manifeste local gallery.json) */
-let galleryItems=[], galleryTrigger=null;
 function renderGallery(cat='all'){
  const list=galleryItems.filter(it=>cat==='all'||it.category===cat);
  const grid=$('#gallery-grid');grid.replaceChildren();
@@ -97,6 +116,10 @@ function renderGallery(cat='all'){
   const img=document.createElement('img');img.src=it.src;img.alt=it.alt;img.width=it.width;img.height=it.height;img.loading='lazy';img.decoding='async';
   btn.append(img);fig.append(btn);
   const cap=document.createElement('figcaption');cap.textContent=it.alt;fig.append(cap);
+  const actions=document.createElement('div');actions.className='gallery-actions';
+  const add=document.createElement('button');add.type='button';add.className='gallery-add';add.dataset.gadd=String(index);add.textContent='Ajoute panye';add.setAttribute('aria-label','Ajoute '+it.alt+' nan panye a');
+  const order=document.createElement('a');order.className='gallery-order';order.href=galleryWaUrl(it);order.target='_blank';order.rel='noopener noreferrer';order.textContent='Komande dirèk';order.setAttribute('aria-label','Komande dirèk sou WhatsApp pou '+it.alt);
+  actions.append(add,order);fig.append(actions);
   grid.append(fig);
  });
  $('#gallery-count').textContent=list.length+' foto ilistrasyon';
@@ -111,11 +134,11 @@ document.querySelectorAll('[data-gcat]').forEach(b=>b.addEventListener('click',(
  document.querySelectorAll('[data-gcat]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
  renderGallery(b.dataset.gcat);
 }));
-$('#gallery-grid').onclick=e=>{const b=e.target.closest('.gallery-open');if(b)openGallery(Number(b.dataset.gallery),b);};
+$('#gallery-grid').onclick=e=>{const add=e.target.closest('.gallery-add');if(add){e.preventDefault();addGalleryToCart(Number(add.dataset.gadd));return;}const b=e.target.closest('.gallery-open');if(b)openGallery(Number(b.dataset.gallery),b);};
 $('#gallery-close').onclick=()=>$('#gallery-dialog').close();
 $('#gallery-dialog').addEventListener('click',e=>{if(e.target!==$('#gallery-dialog'))return;const r=$('#gallery-dialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#gallery-dialog').close();});
 $('#gallery-dialog').addEventListener('close',()=>{if(galleryTrigger)galleryTrigger.focus();});
 fetch('gallery.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(items=>{
  if(!Array.isArray(items))throw new Error('manifeste invalide');
- galleryItems=items;renderGallery('all');
+ galleryItems=items;renderGallery('all');data=restore();save();
 }).catch(()=>{$('#gallery-error').hidden=false;});
